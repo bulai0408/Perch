@@ -6,6 +6,28 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		F1B2C3D40000000000000010 /* PerchWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = F1B2C3D40000000000000002 /* PerchWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		F1B2C3D400000000000002F0 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F1B2C3D400000000000001F0 /* Assets.xcassets */; };
+		F1B2C3D40000000000000201 /* SharedStorage.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1B2C3D40000000000000101 /* SharedStorage.swift */; };
+		F1B2C3D40000000000000202 /* WidgetQuotaSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1B2C3D40000000000000102 /* WidgetQuotaSnapshot.swift */; };
+		F1B2C3D40000000000000203 /* BarTone.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1B2C3D40000000000000103 /* BarTone.swift */; };
+		F1B2C3D40000000000000204 /* Addresses.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1B2C3D40000000000000104 /* Addresses.swift */; };
+		F1B2C3D40000000000000205 /* Formatting.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1B2C3D40000000000000105 /* Formatting.swift */; };
+		F1B2C3D40000000000000206 /* Keychain.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1B2C3D40000000000000106 /* Keychain.swift */; };
+		F1B2C3D40000000000000207 /* SnapshotCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1B2C3D40000000000000107 /* SnapshotCache.swift */; };
+		F1B2C3D40000000000000208 /* QuotaModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1B2C3D40000000000000108 /* QuotaModels.swift */; };
+		F1B2C3D40000000000000209 /* QuotaSummary.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1B2C3D40000000000000109 /* QuotaSummary.swift */; };
+		F1B2C3D4000000000000020A /* QuotaClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1B2C3D4000000000000010A /* QuotaClient.swift */; };
+		F1B2C3D4000000000000020B /* SubscriptionQuotas.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1B2C3D4000000000000010B /* SubscriptionQuotas.swift */; };
+		F1B2C3D4000000000000020C /* QuotaHero.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1B2C3D4000000000000010C /* QuotaHero.swift */; };
+		F1B2C3D4000000000000020D /* RunOut.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1B2C3D4000000000000010D /* RunOut.swift */; };
+		F1B2C3D4000000000000020E /* CallFailure.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1B2C3D4000000000000010E /* CallFailure.swift */; };
+		F1B2C3D4000000000000020F /* UsageModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1B2C3D4000000000000010F /* UsageModels.swift */; };
+		F1B2C3D40000000000000210 /* QuotaGrouping.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1B2C3D40000000000000110 /* QuotaGrouping.swift */; };
+		F1B2C3D40000000000000211 /* RoutingModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1B2C3D40000000000000111 /* RoutingModels.swift */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		A1B2C3D40000000000000001 /* App proxy */ = {
 			isa = PBXContainerItemProxy;
@@ -21,13 +43,53 @@
 			remoteGlobalIDString = 2E69B1330A3161295C9DCB01;
 			remoteInfo = Perch;
 		};
+		F1B2C3D40000000000000001 /* Widget proxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 8238217991C4C82D1BCE751B /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = F1B2C3D40000000000000004;
+			remoteInfo = PerchWidget;
+		};
 /* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		F1B2C3D40000000000000011 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				F1B2C3D40000000000000010 /* PerchWidget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		A1B2C3D40000000000000002 /* PerchTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PerchTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		E1D1C645818EB0816572F68E /* Perch.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Perch.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		B1B2C3D40000000000000002 /* PerchUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PerchUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		C0F1C0F1C0F1C0F1C0F10001 /* Perch.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Perch.xcconfig; sourceTree = "<group>"; };
+		F1B2C3D40000000000000002 /* PerchWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = PerchWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		F1B2C3D400000000000001F0 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Assets.xcassets; path = Perch/Assets.xcassets; sourceTree = SOURCE_ROOT; };
+		F1B2C3D40000000000000101 /* SharedStorage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SharedStorage.swift; path = Perch/Core/SharedStorage.swift; sourceTree = SOURCE_ROOT; };
+		F1B2C3D40000000000000102 /* WidgetQuotaSnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = WidgetQuotaSnapshot.swift; path = Perch/Core/WidgetQuotaSnapshot.swift; sourceTree = SOURCE_ROOT; };
+		F1B2C3D40000000000000103 /* BarTone.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = BarTone.swift; path = Perch/Core/BarTone.swift; sourceTree = SOURCE_ROOT; };
+		F1B2C3D40000000000000104 /* Addresses.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = Addresses.swift; path = Perch/Core/Addresses.swift; sourceTree = SOURCE_ROOT; };
+		F1B2C3D40000000000000105 /* Formatting.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = Formatting.swift; path = Perch/Core/Formatting.swift; sourceTree = SOURCE_ROOT; };
+		F1B2C3D40000000000000106 /* Keychain.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = Keychain.swift; path = Perch/Core/Keychain.swift; sourceTree = SOURCE_ROOT; };
+		F1B2C3D40000000000000107 /* SnapshotCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SnapshotCache.swift; path = Perch/Core/SnapshotCache.swift; sourceTree = SOURCE_ROOT; };
+		F1B2C3D40000000000000108 /* QuotaModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = QuotaModels.swift; path = Perch/Core/QuotaModels.swift; sourceTree = SOURCE_ROOT; };
+		F1B2C3D40000000000000109 /* QuotaSummary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = QuotaSummary.swift; path = Perch/Core/QuotaSummary.swift; sourceTree = SOURCE_ROOT; };
+		F1B2C3D4000000000000010A /* QuotaClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = QuotaClient.swift; path = Perch/Core/QuotaClient.swift; sourceTree = SOURCE_ROOT; };
+		F1B2C3D4000000000000010B /* SubscriptionQuotas.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SubscriptionQuotas.swift; path = Perch/Core/SubscriptionQuotas.swift; sourceTree = SOURCE_ROOT; };
+		F1B2C3D4000000000000010C /* QuotaHero.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = QuotaHero.swift; path = Perch/Core/QuotaHero.swift; sourceTree = SOURCE_ROOT; };
+		F1B2C3D4000000000000010D /* RunOut.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = RunOut.swift; path = Perch/Core/RunOut.swift; sourceTree = SOURCE_ROOT; };
+		F1B2C3D4000000000000010E /* CallFailure.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CallFailure.swift; path = Perch/Core/CallFailure.swift; sourceTree = SOURCE_ROOT; };
+		F1B2C3D4000000000000010F /* UsageModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = UsageModels.swift; path = Perch/Core/UsageModels.swift; sourceTree = SOURCE_ROOT; };
+		F1B2C3D40000000000000110 /* QuotaGrouping.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = QuotaGrouping.swift; path = Perch/Core/QuotaGrouping.swift; sourceTree = SOURCE_ROOT; };
+		F1B2C3D40000000000000111 /* RoutingModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = RoutingModels.swift; path = Perch/Core/RoutingModels.swift; sourceTree = SOURCE_ROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -50,6 +112,11 @@
 			path = PerchUITests;
 			sourceTree = "<group>";
 		};
+		F1B2C3D40000000000000003 /* PerchWidget */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = PerchWidget;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXGroup section */
@@ -58,6 +125,7 @@
 			children = (
 				C0F1C0F1C0F1C0F1C0F10002 /* Config */,
 				32FA6C0B59B4A7B42DDCEA33 /* Perch */,
+				F1B2C3D40000000000000003 /* PerchWidget */,
 				A1B2C3D40000000000000003 /* PerchTests */,
 				B1B2C3D40000000000000003 /* PerchUITests */,
 				A0906AD77C76E090572F0E63 /* Products */,
@@ -70,6 +138,7 @@
 				E1D1C645818EB0816572F68E /* Perch.app */,
 				A1B2C3D40000000000000002 /* PerchTests.xctest */,
 				B1B2C3D40000000000000002 /* PerchUITests.xctest */,
+				F1B2C3D40000000000000002 /* PerchWidget.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -103,10 +172,12 @@
 			buildPhases = (
 				485B7BB5562F3ABD154D4B35 /* Sources */,
 				64723A455F920BBCE48BF909 /* Resources */,
+				F1B2C3D40000000000000011 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				F1B2C3D40000000000000007 /* Widget dependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				32FA6C0B59B4A7B42DDCEA33 /* Perch */,
@@ -130,6 +201,25 @@
 			productReference = B1B2C3D40000000000000002 /* PerchUITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
 		};
+		F1B2C3D40000000000000004 /* PerchWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F1B2C3D40000000000000005 /* Build configuration list for PBXNativeTarget "PerchWidget" */;
+			buildPhases = (
+				F1B2C3D40000000000000006 /* Sources */,
+				F1B2C3D4000000000000000A /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				F1B2C3D40000000000000003 /* PerchWidget */,
+			);
+			name = PerchWidget;
+			productName = PerchWidget;
+			productReference = F1B2C3D40000000000000002 /* PerchWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -146,6 +236,9 @@
 						TestTargetID = 2E69B1330A3161295C9DCB01;
 					};
 					2E69B1330A3161295C9DCB01 = {
+						ProvisioningStyle = Automatic;
+					};
+					F1B2C3D40000000000000004 = {
 						ProvisioningStyle = Automatic;
 					};
 				};
@@ -167,6 +260,7 @@
 				2E69B1330A3161295C9DCB01 /* Perch */,
 				A1B2C3D40000000000000004 /* PerchTests */,
 				B1B2C3D40000000000000004 /* PerchUITests */,
+				F1B2C3D40000000000000004 /* PerchWidget */,
 			);
 		};
 /* End PBXProject section */
@@ -176,6 +270,14 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F1B2C3D4000000000000000A /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F1B2C3D400000000000002F0 /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -201,6 +303,30 @@
 			files = ();
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		F1B2C3D40000000000000006 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F1B2C3D40000000000000201 /* SharedStorage.swift in Sources */,
+				F1B2C3D40000000000000202 /* WidgetQuotaSnapshot.swift in Sources */,
+				F1B2C3D40000000000000203 /* BarTone.swift in Sources */,
+				F1B2C3D40000000000000204 /* Addresses.swift in Sources */,
+				F1B2C3D40000000000000205 /* Formatting.swift in Sources */,
+				F1B2C3D40000000000000206 /* Keychain.swift in Sources */,
+				F1B2C3D40000000000000207 /* SnapshotCache.swift in Sources */,
+				F1B2C3D40000000000000208 /* QuotaModels.swift in Sources */,
+				F1B2C3D40000000000000209 /* QuotaSummary.swift in Sources */,
+				F1B2C3D4000000000000020A /* QuotaClient.swift in Sources */,
+				F1B2C3D4000000000000020B /* SubscriptionQuotas.swift in Sources */,
+				F1B2C3D4000000000000020C /* QuotaHero.swift in Sources */,
+				F1B2C3D4000000000000020D /* RunOut.swift in Sources */,
+				F1B2C3D4000000000000020E /* CallFailure.swift in Sources */,
+				F1B2C3D4000000000000020F /* UsageModels.swift in Sources */,
+				F1B2C3D40000000000000210 /* QuotaGrouping.swift in Sources */,
+				F1B2C3D40000000000000211 /* RoutingModels.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -213,6 +339,11 @@
 			isa = PBXTargetDependency;
 			target = 2E69B1330A3161295C9DCB01 /* Perch */;
 			targetProxy = B1B2C3D40000000000000001 /* App proxy (UI) */;
+		};
+		F1B2C3D40000000000000007 /* Widget dependency */ = {
+			isa = PBXTargetDependency;
+			target = F1B2C3D40000000000000004 /* PerchWidget */;
+			targetProxy = F1B2C3D40000000000000001 /* Widget proxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -310,6 +441,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 9;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Config/Perch.entitlements;
 				INFOPLIST_FILE = Config/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = Perch;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.developer-tools";
@@ -397,6 +529,7 @@
 				CURRENT_PROJECT_VERSION = 9;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Config/Perch.entitlements;
 				INFOPLIST_FILE = Config/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = Perch;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.developer-tools";
@@ -435,6 +568,67 @@
 			};
 			name = Release;
 		};
+		F1B2C3D40000000000000008 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = paper;
+				CODE_SIGN_ENTITLEMENTS = Config/PerchWidget.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 9;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Config/WidgetInfo.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Perch;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.5;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(PERCH_BUNDLE_ID).widget";
+				PRODUCT_NAME = PerchWidget;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG PERCH_WIDGET";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		F1B2C3D40000000000000009 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = paper;
+				CODE_SIGN_ENTITLEMENTS = Config/PerchWidget.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 9;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Config/WidgetInfo.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Perch;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.5;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(PERCH_BUNDLE_ID).widget";
+				PRODUCT_NAME = PerchWidget;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = PERCH_WIDGET;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -470,6 +664,15 @@
 			buildConfigurations = (
 				B1B2C3D40000000000000008 /* Debug */,
 				B1B2C3D40000000000000009 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		F1B2C3D40000000000000005 /* Build configuration list for PBXNativeTarget "PerchWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F1B2C3D40000000000000008 /* Debug */,
+				F1B2C3D40000000000000009 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;

@@ -15,7 +15,7 @@ struct CachedResponse: Codable, Equatable, Sendable {
 struct SnapshotCache: Sendable {
     let root: URL
 
-    static let shared = SnapshotCache(root: URL.cachesDirectory.appending(path: "perch", directoryHint: .isDirectory))
+    static let shared = SnapshotCache(root: SharedStorage.cacheRoot)
 
     func save(_ body: Data, computer: String, name: String, endpoint: String, at date: Date = .now) {
         let dir = directory(computer)

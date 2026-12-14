@@ -31,32 +31,6 @@ extension ShapeStyle where Self == Color {
     static var good: Color { .good }
 }
 
-/// Bar and big-number colour band, by **used**: < 70 % ink,
-/// 70–89 % warn, ≥ 90 % bad.
-enum BarTone: Equatable, Sendable {
-    case ink, warn, bad
-
-    /// The tone for a window that is `used` percent used.
-    static func of(used: Double) -> BarTone {
-        switch QuotaFormat.level(used: used) {
-        case 0: .ink
-        case 1: .warn
-        default: .bad
-        }
-    }
-
-    var color: Color {
-        switch self {
-        case .ink: .ink
-        case .warn: .warn
-        case .bad: .bad
-        }
-    }
-
-    /// The window value and the hero number turn bad only at ≥ 90 %.
-    var numberColor: Color { self == .bad ? .bad : .ink }
-}
-
 // MARK: - Type
 
 /// The app's type ramp: serif display faces and system text styles.

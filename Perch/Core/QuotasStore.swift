@@ -293,6 +293,7 @@ final class QuotasStore {
     private func save(_ data: Data, _ name: String, _ endpoint: String) {
         guard let computerID else { return }
         cache.save(data, computer: computerID, name: name, endpoint: endpoint)
+        if name == "cards" || name == "history" { WidgetReload.quotas() }
     }
 
     /// Seconds left before this card may be refreshed again, else nil.

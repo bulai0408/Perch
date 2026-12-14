@@ -79,7 +79,7 @@ struct QuotaClient: Sendable {
         config.urlCache = nil
         config.httpCookieStorage = nil
         config.waitsForConnectivity = false
-        #if DEBUG
+        #if DEBUG && !PERCH_WIDGET
         // PERCH_NET_DELAY_MS / PERCH_NET_FAIL / PERCH_NET_FAIL_PATHS.
         if NetworkHook.isOn { config.protocolClasses = [NetworkHook.self] + (config.protocolClasses ?? []) }
         #endif
