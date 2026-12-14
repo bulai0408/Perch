@@ -4,9 +4,12 @@ import Security
 /// The 密钥 lives only here: a generic password, readable after first
 /// unlock, never synced off this device.
 enum Keychain {
-    /// The Keychain service every Perch item is stored under: the app's own
-    /// bundle identifier, so forks with their own bundle id keep separate items.
-    static let service = Bundle.main.bundleIdentifier ?? "perch"
+    /// The Keychain service every Perch item is stored under: the main app's
+    /// bundle identifier (shared with `PerchWidget`), so forks with their own
+    /// bundle id keep separate items.
+    static let service = SharedStorage.appBundleID
+    /// Shared Keychain access group when signed with entitlements, else nil.
+    static let accessGroup = SharedStorage.keychainAccessGroup
 
     /// The fixed (non-per-computer) Keychain accounts Perch has used.
     enum Account: String {
@@ -34,7 +37,47 @@ enum Keychain {
     /// Reads the UTF-8 string stored under `account`.
     /// - Returns: the value, or nil when there is no item or it is empty.
     static func read(raw account: String) -> String? {
-        var query = baseQuery(account)
+        if let group = accessGroup {
+            if let value = readItem(account: account, group: group) { return value }
+            // Migrate a pre-widget item from the app's default Keychain group.
+            if let legacy = readItem(account: account, group: nil) {
+                _ = writeItem(legacy, account: account, group: group)
+                return legacy
+            }
+            return nil
+        }
+        return readItem(account: account, group: nil)
+    }
+
+    /// Updates the item under `account`, or adds it when there is none.
+    /// Items are `kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly`: never in
+    /// backups restored to another device, never in iCloud Keychain.
+    /// - Returns: whether the Keychain accepted the write.
+    @discardableResult
+    static func write(_ value: String, raw account: String) -> Bool {
+        if let group = accessGroup {
+            let status = writeItem(value, account: account, group: group)
+            if status == errSecSuccess { return true }
+            if status != errSecMissingEntitlement { return false }
+        }
+        return writeItem(value, account: account, group: nil) == errSecSuccess
+    }
+
+    /// Deletes the item under `account`, if any.
+    static func delete(raw account: String) {
+        if let group = accessGroup {
+            SecItemDelete(baseQuery(account, group: group) as CFDictionary)
+        }
+        SecItemDelete(baseQuery(account, group: nil) as CFDictionary)
+    }
+
+    /// Removes what older versions stored and 1.1 no longer uses.
+    static func purgeLegacy() {
+        delete(.legacyWebLink)
+    }
+
+    private static func readItem(account: String, group: String?) -> String? {
+        var query = baseQuery(account, group: group)
         query[kSecReturnData as String] = true
         query[kSecMatchLimit as String] = kSecMatchLimitOne
         var item: CFTypeRef?
@@ -46,42 +89,30 @@ enum Keychain {
         return value
     }
 
-    /// Updates the item under `account`, or adds it when there is none.
-    /// Items are `kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly`: never in
-    /// backups restored to another device, never in iCloud Keychain.
-    /// - Returns: whether the Keychain accepted the write.
-    @discardableResult
-    static func write(_ value: String, raw account: String) -> Bool {
+    private static func writeItem(_ value: String, account: String, group: String?) -> OSStatus {
         let data = Data(value.utf8)
         let update: [String: Any] = [
             kSecValueData as String: data,
             kSecAttrAccessible as String: kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly,
         ]
-        let status = SecItemUpdate(baseQuery(account) as CFDictionary, update as CFDictionary)
-        if status == errSecSuccess { return true }
-        guard status == errSecItemNotFound else { return false }
-        var add = baseQuery(account)
+        let query = baseQuery(account, group: group)
+        let status = SecItemUpdate(query as CFDictionary, update as CFDictionary)
+        if status == errSecSuccess { return errSecSuccess }
+        guard status == errSecItemNotFound else { return status }
+        var add = query
         add.merge(update) { _, new in new }
-        return SecItemAdd(add as CFDictionary, nil) == errSecSuccess
-    }
-
-    /// Deletes the item under `account`, if any.
-    static func delete(raw account: String) {
-        SecItemDelete(baseQuery(account) as CFDictionary)
-    }
-
-    /// Removes what older versions stored and 1.1 no longer uses.
-    static func purgeLegacy() {
-        delete(.legacyWebLink)
+        return SecItemAdd(add as CFDictionary, nil)
     }
 
     /// The generic-password query that identifies one item of this app.
-    private static func baseQuery(_ account: String) -> [String: Any] {
-        [
+    private static func baseQuery(_ account: String, group: String?) -> [String: Any] {
+        var query: [String: Any] = [
             kSecClass as String: kSecClassGenericPassword,
             kSecAttrService as String: service,
             kSecAttrAccount as String: account,
         ]
+        if let group { query[kSecAttrAccessGroup as String] = group }
+        return query
     }
 }
 

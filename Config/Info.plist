@@ -16,5 +16,11 @@
 		<key>NSAllowsArbitraryLoads</key>
 		<true/>
 	</dict>
+	<key>PerchAppBundleID</key>
+	<string>$(PERCH_BUNDLE_ID)</string>
+	<key>PerchAppGroup</key>
+	<string>$(PERCH_APP_GROUP)</string>
+	<key>PerchKeychainAccessGroup</key>
+	<string>$(AppIdentifierPrefix)$(PERCH_BUNDLE_ID)</string>
 </dict>
 </plist>

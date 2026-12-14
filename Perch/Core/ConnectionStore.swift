@@ -1,19 +1,6 @@
 import Foundation
 import Observation
 
-/// One magpie Perch knows (1.4 多台电脑). magpie doesn't report a
-/// computer name, so the name is the person's, else the 地址's host.
-struct Computer: Codable, Equatable, Hashable, Identifiable, Sendable {
-    /// A random UUID; also names the computer's Keychain item.
-    var id: String
-    /// What the person called it, else the host part of the address.
-    var name: String
-    /// The normalized gateway base URL (see `MagpieAddress.normalize`).
-    var address: URL
-    /// The last time magpie answered on it.
-    var lastConnected: Date?
-}
-
 /// What the capsule menu and Settings say about a computer.
 enum ComputerStatus: Equatable, Sendable {
     /// magpie answered this session.
@@ -57,11 +44,14 @@ final class ConnectionStore {
     /// - Parameters:
     ///   - defaults: where addresses live (a scratch suite in unit tests).
     ///   - secrets: where keys live (`MemorySecrets` in unit tests).
-    init(defaults: UserDefaults = .standard, secrets: SecretStore = KeychainSecrets()) {
+    init(defaults: UserDefaults = SharedStorage.userDefaults, secrets: SecretStore = KeychainSecrets()) {
         self.defaults = defaults
         self.secrets = secrets
-        // 1.0's 网页版链接 must not outlive the update.
-        if secrets is KeychainSecrets { Keychain.purgeLegacy() }
+        // 1.0's 网页版链接 must not outlive the update; also migrate pre-widget storage.
+        if secrets is KeychainSecrets {
+            SharedStorage.migrateIfNeeded()
+            Keychain.purgeLegacy()
+        }
         migrate()
         load()
     }
@@ -296,6 +286,7 @@ final class ConnectionStore {
         if let data = try? JSONEncoder().encode(computers) { defaults.set(data, forKey: Self.computersKey) }
         if let currentID { defaults.set(currentID, forKey: Self.currentKey) } else { defaults.removeObject(forKey: Self.currentKey) }
         refreshMask()
+        if secrets is KeychainSecrets { WidgetReload.quotas() }
     }
 
     /// Recomputes `maskedKey` from the selected computer's key.

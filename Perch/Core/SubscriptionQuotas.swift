@@ -37,6 +37,20 @@ enum WindowKind: Equatable, Hashable, Sendable {
         case .other: 3
         }
     }
+
+    /// 5 小时 / 每周 / Opus 每周; a window Perch doesn't know
+    /// keeps magpie's name.
+    static func label(_ window: QuotaWindow) -> String {
+        switch classify(window) {
+        case .fiveHour: return String(localized: "5 小时")
+        case .weekly: return String(localized: "每周")
+        case .modelWeekly(let model): return String(localized: "\(model) 每周")
+        case .other:
+            let base = QuotaFormat.windowLabel(window.name)
+            if let lane = window.lane?.trimmed, !lane.isEmpty { return "\(base) · \(lane)" }
+            return base
+        }
+    }
 }
 
 /// One window of a subscription account, with its kind.

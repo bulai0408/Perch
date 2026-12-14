@@ -61,13 +61,13 @@ struct QuotaHero: Equatable, Sendable {
 
     /// 「个人号 · 5 小时 · 42 分后重置」.
     func source(now: Date = .now) -> String {
-        [card.title, WindowCell.label(window), QuotaFormat.resets(window.resetsAt, now: now)]
+        [card.title, WindowKind.label(window), QuotaFormat.resets(window.resetsAt, now: now)]
             .compactMap { $0 }.joined(separator: " · ")
     }
 
     /// VoiceOver, one element: 「现在最紧：个人号 5 小时，剩 7%，42 分钟后重置。照现在的速度大约 16:05 用完。」
     func spoken(now: Date = .now) -> String {
-        var parts = [String(localized: "\(card.title) \(WindowCell.label(window))"), String(localized: "剩 \(QuotaFormat.percent(left))")]
+        var parts = [String(localized: "\(card.title) \(WindowKind.label(window))"), String(localized: "剩 \(QuotaFormat.percent(left))")]
         if let reset = Self.spokenReset(window.resetsAt, now: now) { parts.append(reset) }
         var text = String(localized: "现在最紧：") + parts.joined(separator: "，") + "。"
         if let runOut { text += String(localized: "照现在的速度大约 \(QuotaFormat.until(runOut.at, now: now)) 用完。") }
